@@ -1,0 +1,15 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 5 · Reportes
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 9 pruebas
+
+[PASS] REP-01 · El reporte web muestra columnas y totales reales
+[PASS] REP-02 · El filtro por estado actualiza datos y totales
+[PASS] REP-03 · El filtro por programa se aplica en MySQL
+[PASS] REP-04 · La búsqueda del reporte filtra por documento o nombre
+[PASS] REP-05 · El reporte muestra estado vacío si no hay coincidencias
+[PASS] REP-06 · La exportación CSV descarga datos y totales con UTF-8
+[PASS] REP-07 · La exportación CSV respeta los filtros
+[PASS] REP-08 · La vista imprimible contiene los datos y metadatos del reporte
+[PASS] REP-09 · Los totales del reporte coinciden con las consultas SQL

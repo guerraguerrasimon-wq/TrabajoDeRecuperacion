@@ -1,0 +1,90 @@
+PLAN DE MEJORAMIENTO ADSO · VERIFICACIÓN MÓVIL
+================================================
+
+Fecha: 2026-12-02
+Proyecto Android: mobile/PlanMejoraAdso
+Paquete: com.sena.planmejoraadso
+
+ENTORNO
+-------
+- SDK Android: platform-tools, platforms;android-35, build-tools;35.0.0
+- Gradle: 8.9
+- JDK: 21 (compilación Kotlin/Java con target 17)
+- AVD: PlanMejoraAdso (Pixel 5)
+- Android del emulador: 11 (API 30, x86_64, google_apis)
+- Modelo reportado por adb: sdk_gphone_x86_64
+- Aceleración: WHPX instalada y usable (emulator -accel-check)
+- Emulador: 37.3.10.0; arranque completo reportado en 66.354 ms
+- Servidor PHP: http://0.0.0.0:8000
+- Endpoint consumido: http://10.0.2.2:8000/api/aprendices?per_page=100
+
+COMPILACIÓN
+-----------
+Comando:
+  gradlew.bat assembleDebug
+
+Resultado:
+  BUILD SUCCESSFUL
+  36 actionable tasks
+
+APK:
+  mobile/PlanMejoraAdso/app/build/outputs/apk/debug/app-debug.apk
+  5.923.341 bytes
+
+INSTALACIÓN Y ARRANQUE
+----------------------
+adb install -r app-debug.apk
+  Success
+
+adb shell am start -n com.sena.planmejoraadso/.MainActivity
+  Starting: Intent { cmp=com.sena.planmejoraadso/.MainActivity }
+
+VERIFICACIÓN DE DATOS
+---------------------
+El árbol UI (uiautomator dump) mostró, entre otros:
+- "Aprendices ADSO"
+- "10 aprendices"
+- "Actualizar"
+- "API: http://10.0.2.2:8000/api/aprendices?per_page=100"
+- "Actualizado a las 08:42:33"
+- Andrés Ramírez · 1006789012 · Desarrollo de Videojuegos · Inactivo
+- Carlos Pérez · 1002345678 · ADSO · Activo
+- Diana Ruiz · 1003456789 · ADSO
+- Felipe Castro · 1008901234 · ADSO
+- Juan Gómez · 1004567890 · Programación de Software
+- Laura Méndez · 1001234567 · ADSO
+
+El contenido coincide con la API real y con los 10 registros semilla de MySQL.
+
+ESTADOS CAPTURADOS
+------------------
+1. Pantalla final con lista:
+   03_pantalla_android.png
+
+2. Estado de carga:
+   Se pulsó "Actualizar" y se capturó mientras la petición estaba en curso.
+   04_estado_carga.png
+
+3. Estado de error:
+   Se detuvo temporalmente el servidor PHP, se pulsó "Actualizar" y se capturó
+   el mensaje de error de conexión de la app.
+   05_estado_error.png
+
+4. Recuperación:
+   Se reinició el servidor PHP, /api/health respondió HTTP 200 con:
+   total=10, activos=7, inactivos=3, programas=5.
+   Se pulsó "Actualizar" y la lista volvió a cargar.
+   03_pantalla_android.png (versión final)
+
+PRUEBAS DE CONTRATO
+-------------------
+resultados_pruebas.txt:
+  [PASS] MOV-01 · Contrato JSON requerido por Kotlin
+  [PASS] MOV-02 · Endpoint accesible en red local y 10.0.2.2 documentado
+  [PASS] MOV-03 · Registro real esperado por la pantalla Android
+
+NO EJECUTADO
+------------
+- Prueba en teléfono físico: no había dispositivo disponible.
+  Para hacerlo, cambiar EMULATOR_HOST por la IP local del equipo y mantener
+  el servidor PHP escuchando en 0.0.0.0.

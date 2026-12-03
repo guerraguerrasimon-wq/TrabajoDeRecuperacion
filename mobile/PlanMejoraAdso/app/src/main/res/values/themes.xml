@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.PlanMejoraAdso" parent="Theme.Material3.Light.NoActionBar">
+        <item name="colorPrimary">@color/sena_green</item>
+        <item name="colorOnPrimary">@color/sena_white</item>
+        <item name="colorPrimaryContainer">@color/sena_green_light</item>
+        <item name="colorOnPrimaryContainer">@color/sena_green_deep</item>
+        <item name="colorSecondary">@color/sena_green_dark</item>
+        <item name="colorSurface">@color/sena_white</item>
+        <item name="colorOnSurface">@color/sena_text</item>
+        <item name="android:colorBackground">@color/sena_background</item>
+        <item name="android:statusBarColor">@color/sena_green_deep</item>
+        <item name="android:navigationBarColor">@color/sena_white</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowLightNavigationBar">true</item>
+    </style>
+</resources>

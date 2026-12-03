@@ -1,0 +1,147 @@
+{
+  "generated_at": "2026-12-02T13:16:17.370Z",
+  "base_url": "http://127.0.0.1:8000",
+  "total_files": 28,
+  "files": [
+    {
+      "file": "01_autenticacion/01_pantalla_login.png",
+      "bytes": 574834,
+      "captured_at": "2026-12-02T13:15:36.899Z"
+    },
+    {
+      "file": "01_autenticacion/02_validacion_servidor.png",
+      "bytes": 584823,
+      "captured_at": "2026-12-02T13:15:38.193Z"
+    },
+    {
+      "file": "01_autenticacion/03_credenciales_incorrectas.png",
+      "bytes": 584658,
+      "captured_at": "2026-12-02T13:15:40.281Z"
+    },
+    {
+      "file": "01_autenticacion/04_dashboard_sesion_iniciada.png",
+      "bytes": 357325,
+      "captured_at": "2026-12-02T13:15:43.093Z"
+    },
+    {
+      "file": "02_crud/01_listado_registros.png",
+      "bytes": 231155,
+      "captured_at": "2026-12-02T13:15:44.490Z"
+    },
+    {
+      "file": "02_crud/02_filtro_estado_inactivo.png",
+      "bytes": 187424,
+      "captured_at": "2026-12-02T13:15:45.700Z"
+    },
+    {
+      "file": "02_crud/03_formulario_creacion.png",
+      "bytes": 179221,
+      "captured_at": "2026-12-02T13:15:46.872Z"
+    },
+    {
+      "file": "02_crud/04_validacion_campos_obligatorios.png",
+      "bytes": 182453,
+      "captured_at": "2026-12-02T13:15:48.242Z"
+    },
+    {
+      "file": "02_crud/05_registro_creado.png",
+      "bytes": 171939,
+      "captured_at": "2026-12-02T13:15:49.927Z"
+    },
+    {
+      "file": "02_crud/06_formulario_edicion.png",
+      "bytes": 176583,
+      "captured_at": "2026-12-02T13:15:51.102Z"
+    },
+    {
+      "file": "02_crud/07_registro_actualizado.png",
+      "bytes": 174100,
+      "captured_at": "2026-12-02T13:15:52.604Z"
+    },
+    {
+      "file": "02_crud/08_confirmacion_eliminacion.png",
+      "bytes": 163877,
+      "captured_at": "2026-12-02T13:15:54.166Z"
+    },
+    {
+      "file": "02_crud/09_estado_vacio_filtro.png",
+      "bytes": 165589,
+      "captured_at": "2026-12-02T13:15:55.512Z"
+    },
+    {
+      "file": "02_crud/10_error_404.png",
+      "bytes": 137794,
+      "captured_at": "2026-12-02T13:15:56.614Z"
+    },
+    {
+      "file": "03_api/01_listado_json.png",
+      "bytes": 59967,
+      "captured_at": "2026-12-02T13:15:59.961Z"
+    },
+    {
+      "file": "03_api/02_detalle_json.png",
+      "bytes": 20393,
+      "captured_at": "2026-12-02T13:16:00.834Z"
+    },
+    {
+      "file": "03_api/03_error_404_json.png",
+      "bytes": 11969,
+      "captured_at": "2026-12-02T13:16:01.623Z"
+    },
+    {
+      "file": "03_api/04_newman_resumen.png",
+      "bytes": 91328,
+      "captured_at": "2026-12-02T13:16:04.723Z"
+    },
+    {
+      "file": "04_integracion/01_dashboard_estado_api.png",
+      "bytes": 15781,
+      "captured_at": "2026-12-02T13:16:06.421Z"
+    },
+    {
+      "file": "04_integracion/02_registro_creado_por_api_en_web.png",
+      "bytes": 170132,
+      "captured_at": "2026-12-02T13:16:07.856Z"
+    },
+    {
+      "file": "04_integracion/03_verificacion_json_desde_web.png",
+      "bytes": 192057,
+      "captured_at": "2026-12-02T13:16:08.360Z"
+    },
+    {
+      "file": "05_reportes/01_reporte_general.png",
+      "bytes": 236715,
+      "captured_at": "2026-12-02T13:16:09.862Z"
+    },
+    {
+      "file": "05_reportes/02_reporte_filtrado.png",
+      "bytes": 199184,
+      "captured_at": "2026-12-02T13:16:11.136Z"
+    },
+    {
+      "file": "05_reportes/03_vista_impresion.png",
+      "bytes": 41470,
+      "captured_at": "2026-12-02T13:16:12.228Z"
+    },
+    {
+      "file": "05_reportes/04_reporte_aprendices.pdf",
+      "bytes": 49274,
+      "captured_at": "2026-12-02T13:16:12.612Z"
+    },
+    {
+      "file": "05_reportes/05_reporte_exportado.csv",
+      "bytes": 333,
+      "captured_at": "2026-12-02T13:16:12.719Z"
+    },
+    {
+      "file": "06_movil/01_respuesta_api_consumida_android.png",
+      "bytes": 234264,
+      "captured_at": "2026-12-02T13:16:14.544Z"
+    },
+    {
+      "file": "01_autenticacion/05_cierre_sesion_confirmado.png",
+      "bytes": 586000,
+      "captured_at": "2026-12-02T13:16:17.370Z"
+    }
+  ]
+}

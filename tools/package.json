@@ -1,0 +1,15 @@
+{
+  "name": "plan-mejora-adso-tools",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Herramientas de pruebas y evidencias del Plan de Mejoramiento ADSO",
+  "scripts": {
+    "capture": "node capture_evidence.js",
+    "api": "newman run ../docs/postman/Plan_Mejora_ADSO.postman_collection.json -e ../docs/postman/Plan_Mejora_ADSO.postman_environment.json --reporters cli,htmlextra --reporter-htmlextra-export ../evidencias/03_api/newman-reporte.html"
+  },
+  "devDependencies": {
+    "newman": "^6.2.1",
+    "newman-reporter-htmlextra": "^1.23.1",
+    "playwright": "^1.49.1"
+  }
+}

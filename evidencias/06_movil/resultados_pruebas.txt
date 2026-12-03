@@ -1,0 +1,9 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 6 · Móvil
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 3 pruebas
+
+[PASS] MOV-01 · La API entrega el contrato JSON requerido por Kotlin
+[PASS] MOV-02 · El endpoint es accesible desde la red local y documenta 10.0.2.2
+[PASS] MOV-03 · La API responde con el registro real esperado por la pantalla Android

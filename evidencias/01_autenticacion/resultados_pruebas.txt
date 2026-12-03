@@ -1,0 +1,17 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 1 · Autenticación
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 11 pruebas
+
+[PASS] AUTH-01 · La página de login carga con formulario y token CSRF
+[PASS] AUTH-02 · Una ruta protegida redirige al login sin sesión
+[PASS] AUTH-03 · El formulario vacío se valida en el servidor
+[PASS] AUTH-04 · El servidor rechaza un correo con formato inválido
+[PASS] AUTH-05 · Las credenciales incorrectas no crean sesión
+[PASS] AUTH-06 · La autenticación resiste un intento de inyección SQL
+[PASS] AUTH-07 · Una petición POST sin token CSRF responde 419
+[PASS] AUTH-08 · Las credenciales válidas crean sesión y muestran el dashboard
+[PASS] AUTH-09 · La sesión se mantiene entre peticiones y la cookie es segura
+[PASS] AUTH-10 · El cierre de sesión destruye el acceso y muestra confirmación
+[PASS] AUTH-11 · Las contraseñas están almacenadas con hash, no en texto plano

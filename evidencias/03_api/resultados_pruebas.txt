@@ -1,0 +1,24 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 3 · API REST
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 18 pruebas
+
+[PASS] API-01 · GET /api/health responde JSON y confirma MySQL
+[PASS] API-02 · GET /api/aprendices devuelve una lista JSON paginada
+[PASS] API-03 · La API filtra por estado y responde metadatos coherentes
+[PASS] API-04 · GET /api/aprendices/{id} consulta un registro existente
+[PASS] API-05 · GET de un ID inexistente responde 404 JSON
+[PASS] API-06 · POST sin API key responde 401
+[PASS] API-07 · POST con API key incorrecta responde 401
+[PASS] API-08 · POST con JSON inválido responde 400
+[PASS] API-09 · POST sin Content-Type JSON responde 415
+[PASS] API-10 · POST con datos inválidos responde 422 y errores por campo
+[PASS] API-11 · POST crea el registro y devuelve 201 con Location
+[PASS] API-12 · POST con documento duplicado responde 422
+[PASS] API-13 · PUT actualiza el registro con semántica REST real
+[PASS] API-14 · PUT de un ID inexistente responde 404
+[PASS] API-15 · DELETE sin API key responde 401
+[PASS] API-16 · DELETE elimina el registro y luego responde 404
+[PASS] API-17 · Un método no permitido responde 405 con cabecera Allow
+[PASS] API-18 · Las respuestas incluyen cabeceras CORS y OPTIONS responde 204

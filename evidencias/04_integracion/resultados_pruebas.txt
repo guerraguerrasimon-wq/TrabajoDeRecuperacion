@@ -1,0 +1,13 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 4 · Integración
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 7 pruebas
+
+[PASS] INT-01 · Un registro creado en la web se consulta por la API
+[PASS] INT-02 · Un registro creado por la API aparece en la vista web
+[PASS] INT-03 · Una edición web se refleja en la API
+[PASS] INT-04 · Una actualización por API se refleja en la vista web
+[PASS] INT-05 · El health de la API coincide con el total de MySQL
+[PASS] INT-06 · Una eliminación por API desaparece de la web
+[PASS] INT-07 · La web puede usar POST de la API con la sesión autenticada

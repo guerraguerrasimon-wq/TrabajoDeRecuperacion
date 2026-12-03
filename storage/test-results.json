@@ -1,0 +1,394 @@
+{
+    "started_at": "2026-12-03 04:30:14",
+    "finished_at": "2026-12-03 04:30:30",
+    "base_url": "http://127.0.0.1:8000",
+    "total": 64,
+    "passed": 64,
+    "failed": 0,
+    "results": [
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-01",
+            "description": "La página de login carga con formulario y token CSRF",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-02",
+            "description": "Una ruta protegida redirige al login sin sesión",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-03",
+            "description": "El formulario vacío se valida en el servidor",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-04",
+            "description": "El servidor rechaza un correo con formato inválido",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-05",
+            "description": "Las credenciales incorrectas no crean sesión",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-06",
+            "description": "La autenticación resiste un intento de inyección SQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-07",
+            "description": "Una petición POST sin token CSRF responde 419",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-08",
+            "description": "Las credenciales válidas crean sesión y muestran el dashboard",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-09",
+            "description": "La sesión se mantiene entre peticiones y la cookie es segura",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-10",
+            "description": "El cierre de sesión destruye el acceso y muestra confirmación",
+            "status": "PASS"
+        },
+        {
+            "activity": "01_autenticacion",
+            "id": "AUTH-11",
+            "description": "Las contraseñas están almacenadas con hash, no en texto plano",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-01",
+            "description": "El listado muestra los registros reales de MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-02",
+            "description": "Los filtros por estado y búsqueda funcionan sobre MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-03",
+            "description": "La búsqueda no es vulnerable a inyección SQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-04",
+            "description": "El formulario de creación valida campos obligatorios",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-05",
+            "description": "El formulario rechaza un correo inválido y un documento corto",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-06",
+            "description": "El formulario rechaza un estado no permitido",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-07",
+            "description": "El formulario crea un aprendiz y lo guarda en MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-08",
+            "description": "No se permiten documentos duplicados",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-09",
+            "description": "El registro guarda texto con caracteres SQL como dato literal",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-10",
+            "description": "La vista de detalle escapa el HTML almacenado",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-11",
+            "description": "La edición actualiza el registro en MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-12",
+            "description": "La edición rechaza un documento perteneciente a otro registro",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-13",
+            "description": "La eliminación borra el registro de MySQL y muestra confirmación",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-14",
+            "description": "El detalle de un ID inexistente responde 404",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-15",
+            "description": "Las acciones de escritura web exigen token CSRF",
+            "status": "PASS"
+        },
+        {
+            "activity": "02_crud",
+            "id": "CRUD-16",
+            "description": "El listado muestra un estado vacío cuando no hay coincidencias",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-01",
+            "description": "GET /api/health responde JSON y confirma MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-02",
+            "description": "GET /api/aprendices devuelve una lista JSON paginada",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-03",
+            "description": "La API filtra por estado y responde metadatos coherentes",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-04",
+            "description": "GET /api/aprendices/{id} consulta un registro existente",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-05",
+            "description": "GET de un ID inexistente responde 404 JSON",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-06",
+            "description": "POST sin API key responde 401",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-07",
+            "description": "POST con API key incorrecta responde 401",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-08",
+            "description": "POST con JSON inválido responde 400",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-09",
+            "description": "POST sin Content-Type JSON responde 415",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-10",
+            "description": "POST con datos inválidos responde 422 y errores por campo",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-11",
+            "description": "POST crea el registro y devuelve 201 con Location",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-12",
+            "description": "POST con documento duplicado responde 422",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-13",
+            "description": "PUT actualiza el registro con semántica REST real",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-14",
+            "description": "PUT de un ID inexistente responde 404",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-15",
+            "description": "DELETE sin API key responde 401",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-16",
+            "description": "DELETE elimina el registro y luego responde 404",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-17",
+            "description": "Un método no permitido responde 405 con cabecera Allow",
+            "status": "PASS"
+        },
+        {
+            "activity": "03_api",
+            "id": "API-18",
+            "description": "Las respuestas incluyen cabeceras CORS y OPTIONS responde 204",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-01",
+            "description": "Un registro creado en la web se consulta por la API",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-02",
+            "description": "Un registro creado por la API aparece en la vista web",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-03",
+            "description": "Una edición web se refleja en la API",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-04",
+            "description": "Una actualización por API se refleja en la vista web",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-05",
+            "description": "El health de la API coincide con el total de MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-06",
+            "description": "Una eliminación por API desaparece de la web",
+            "status": "PASS"
+        },
+        {
+            "activity": "04_integracion",
+            "id": "INT-07",
+            "description": "La web puede usar POST de la API con la sesión autenticada",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-01",
+            "description": "El reporte web muestra columnas y totales reales",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-02",
+            "description": "El filtro por estado actualiza datos y totales",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-03",
+            "description": "El filtro por programa se aplica en MySQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-04",
+            "description": "La búsqueda del reporte filtra por documento o nombre",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-05",
+            "description": "El reporte muestra estado vacío si no hay coincidencias",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-06",
+            "description": "La exportación CSV descarga datos y totales con UTF-8",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-07",
+            "description": "La exportación CSV respeta los filtros",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-08",
+            "description": "La vista imprimible contiene los datos y metadatos del reporte",
+            "status": "PASS"
+        },
+        {
+            "activity": "05_reportes",
+            "id": "REP-09",
+            "description": "Los totales del reporte coinciden con las consultas SQL",
+            "status": "PASS"
+        },
+        {
+            "activity": "06_movil",
+            "id": "MOV-01",
+            "description": "La API entrega el contrato JSON requerido por Kotlin",
+            "status": "PASS"
+        },
+        {
+            "activity": "06_movil",
+            "id": "MOV-02",
+            "description": "El endpoint es accesible desde la red local y documenta 10.0.2.2",
+            "status": "PASS"
+        },
+        {
+            "activity": "06_movil",
+            "id": "MOV-03",
+            "description": "La API responde con el registro real esperado por la pantalla Android",
+            "status": "PASS"
+        }
+    ]
+}

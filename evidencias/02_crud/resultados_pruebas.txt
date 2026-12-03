@@ -1,0 +1,22 @@
+PLAN DE MEJORAMIENTO ADSO
+Actividad 2 · CRUD
+Ejecución: 2026-12-03 04:30:14 a 2026-12-03 04:30:30
+Servidor: http://127.0.0.1:8000
+Total: 16 pruebas
+
+[PASS] CRUD-01 · El listado muestra los registros reales de MySQL
+[PASS] CRUD-02 · Los filtros por estado y búsqueda funcionan sobre MySQL
+[PASS] CRUD-03 · La búsqueda no es vulnerable a inyección SQL
+[PASS] CRUD-04 · El formulario de creación valida campos obligatorios
+[PASS] CRUD-05 · El formulario rechaza un correo inválido y un documento corto
+[PASS] CRUD-06 · El formulario rechaza un estado no permitido
+[PASS] CRUD-07 · El formulario crea un aprendiz y lo guarda en MySQL
+[PASS] CRUD-08 · No se permiten documentos duplicados
+[PASS] CRUD-09 · El registro guarda texto con caracteres SQL como dato literal
+[PASS] CRUD-10 · La vista de detalle escapa el HTML almacenado
+[PASS] CRUD-11 · La edición actualiza el registro en MySQL
+[PASS] CRUD-12 · La edición rechaza un documento perteneciente a otro registro
+[PASS] CRUD-13 · La eliminación borra el registro de MySQL y muestra confirmación
+[PASS] CRUD-14 · El detalle de un ID inexistente responde 404
+[PASS] CRUD-15 · Las acciones de escritura web exigen token CSRF
+[PASS] CRUD-16 · El listado muestra un estado vacío cuando no hay coincidencias

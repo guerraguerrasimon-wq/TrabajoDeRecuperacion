@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Plan Mejora ADSO</string>
+    <string name="header_eyebrow">PLAN DE MEJORAMIENTO · SENA</string>
+    <string name="header_title">Aprendices ADSO</string>
+    <string name="header_subtitle">Consulta en tiempo real desde la API REST y MySQL</string>
+
+    <string name="summary_title">Aprendices registrados</string>
+    <string name="summary_subtitle">Datos obtenidos del endpoint público</string>
+    <string name="summary_unavailable">Sin datos</string>
+    <string name="button_refresh">Actualizar</string>
+    <string name="endpoint_label">API: %1$s</string>
+    <string name="item_detail">%1$s · %2$s</string>
+
+    <string name="loading_message">Consultando la API REST…</string>
+    <string name="updated_at">Actualizado a las %1$s</string>
+    <string name="updated_now">Datos sincronizados con MySQL</string>
+
+    <string name="empty_title">Sin aprendices para mostrar</string>
+    <string name="empty_message">La API respondió correctamente, pero no hay registros disponibles en este momento.</string>
+    <string name="empty_action">Volver a consultar</string>
+
+    <string name="error_title">No fue posible cargar los datos</string>
+    <string name="error_default">Revisa que el servidor PHP esté activo y que el emulador pueda acceder a 10.0.2.2:8000.</string>
+    <string name="error_action">Reintentar</string>
+
+    <string name="status_active">Activo</string>
+    <string name="status_inactive">Inactivo</string>
+    <string name="avatar_description">Iniciales del aprendiz</string>
+    <string name="list_description">Listado de aprendices</string>
+
+    <plurals name="records_count">
+        <item quantity="one">%d aprendiz</item>
+        <item quantity="other">%d aprendices</item>
+    </plurals>
+</resources>

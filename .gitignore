@@ -1,0 +1,11 @@
+.env
+storage/logs/*.log
+tools/node_modules/
+tools/package-lock.json
+mobile/PlanMejoraAdso/.gradle/
+mobile/PlanMejoraAdso/build/
+mobile/PlanMejoraAdso/app/build/
+mobile/PlanMejoraAdso/local.properties
+mobile/PlanMejoraAdso/.idea/
+*.apk
+*.aab

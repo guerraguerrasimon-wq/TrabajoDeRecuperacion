@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-02T08:43:00-05:00",
+  "environment": {
+    "avd": "PlanMejoraAdso",
+    "android": "11",
+    "api_level": 30,
+    "abi": "x86_64",
+    "model": "sdk_gphone_x86_64",
+    "gradle": "8.9",
+    "endpoint": "http://10.0.2.2:8000/api/aprendices?per_page=100"
+  },
+  "apk": {
+    "path": "mobile/PlanMejoraAdso/app/build/outputs/apk/debug/app-debug.apk",
+    "bytes": 5923341,
+    "build": "BUILD SUCCESSFUL"
+  },
+  "files": [
+    {
+      "file": "01_respuesta_api_consumida_android.png",
+      "bytes": 234264,
+      "purpose": "Respuesta JSON de la API que consume la app"
+    },
+    {
+      "file": "03_pantalla_android.png",
+      "bytes": 286330,
+      "purpose": "App en emulador con 10 aprendices reales"
+    },
+    {
+      "file": "04_estado_carga.png",
+      "bytes": 285874,
+      "purpose": "Estado de carga al actualizar"
+    },
+    {
+      "file": "05_estado_error.png",
+      "bytes": 184470,
+      "purpose": "Estado de error con el servidor detenido"
+    },
+    {
+      "file": "compilacion_gradle.txt",
+      "bytes": 2462,
+      "purpose": "Salida de assembleDebug"
+    },
+    {
+      "file": "ui_arbol_android.xml",
+      "bytes": 24619,
+      "purpose": "Árbol UI con endpoint, contador y registros"
+    },
+    {
+      "file": "resultados_pruebas.txt",
+      "bytes": 400,
+      "purpose": "Pruebas de contrato MOV-01 a MOV-03"
+    },
+    {
+      "file": "verificacion_emulador.txt",
+      "bytes": 2842,
+      "purpose": "Resumen textual de la ejecución"
+    }
+  ]
+}

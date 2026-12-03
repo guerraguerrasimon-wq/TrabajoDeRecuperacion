@@ -1,0 +1,8 @@
+﻿Documento;Nombre;Correo;Programa;Estado
+1006789012;"Andrés Ramírez";andres.ramirez@correo.com;"Desarrollo de Videojuegos";Inactivo
+1003456789;"Diana Ruiz";diana.ruiz@correo.com;ADSO;Inactivo
+1009012345;"Valentina López";valentina.lopez@correo.com;"Programación de Software";Inactivo
+
+"Total registros";3
+Activos;0
+Inactivos;3

@@ -1,0 +1,1013 @@
+{
+  "info": {
+    "_postman_id": "b7f3c1a2-5d4e-4c9a-9f61-planmejoraadso",
+    "name": "Plan de Mejoramiento ADSO · API REST",
+    "description": "Colección oficial de la API REST del Plan de Mejoramiento ADSO.\n\nCubre lectura pública, errores de autenticación, validaciones y el ciclo CRUD completo (POST → GET → PUT → DELETE).\n\nVariables:\n- baseUrl: URL del servidor (por defecto http://127.0.0.1:8000)\n- apiKey: llave requerida para escritura (X-API-Key)\n\nEjecutar con Newman:\n  newman run docs/postman/Plan_Mejora_ADSO.postman_collection.json -e docs/postman/Plan_Mejora_ADSO.postman_environment.json -r cli,json,htmlextra",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8000"
+    },
+    {
+      "key": "apiKey",
+      "value": "plan-mejora-adso-api-key-2026"
+    },
+    {
+      "key": "aprendizId",
+      "value": ""
+    },
+    {
+      "key": "docPrueba",
+      "value": ""
+    },
+    {
+      "key": "correoPrueba",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "01 · Salud y lectura pública",
+      "item": [
+        {
+          "name": "GET /api · Información del servicio",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Responde JSON con success verdadero', function () {",
+                  "  pm.response.to.be.json;",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data).to.be.an('object');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api"
+              ]
+            },
+            "description": "Documento de entrada de la API: nombre, versión y listado de endpoints."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/health · Estado y totales",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Confirma conexión a MySQL', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.status).to.eql('ok');",
+                  "  pm.expect(body.data.database).to.eql('connected');",
+                  "});",
+                  "",
+                  "pm.test('Devuelve totales numéricos reales', function () {",
+                  "  const totals = pm.response.json().data.totals;",
+                  "  pm.expect(totals.total).to.be.a('number').and.to.be.at.least(10);",
+                  "  pm.expect(totals.activos).to.be.a('number');",
+                  "  pm.expect(totals.inactivos).to.be.a('number');",
+                  "  pm.expect(totals.activos + totals.inactivos).to.eql(totals.total);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/health",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            },
+            "description": "Verifica el estado del servicio y la conexión real con MySQL."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices · Listado paginado",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Devuelve una lista con metadatos de paginación', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data).to.be.an('array').and.to.have.length.above(0);",
+                  "  pm.expect(body.meta).to.include.keys('total', 'page', 'per_page', 'total_pages');",
+                  "});",
+                  "",
+                  "pm.test('Cada registro expone los campos del contrato', function () {",
+                  "  const item = pm.response.json().data[0];",
+                  "  pm.expect(item).to.include.keys('id', 'documento', 'nombre', 'correo', 'programa', 'estado');",
+                  "  pm.expect(item.estado).to.be.oneOf(['Activo', 'Inactivo']);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices?page=1&per_page=50",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ],
+              "query": [
+                {
+                  "key": "page",
+                  "value": "1"
+                },
+                {
+                  "key": "per_page",
+                  "value": "50"
+                }
+              ]
+            },
+            "description": "Lista los aprendices con paginación. Es el endpoint que consume la aplicación Android."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices?estado=Activo · Filtro",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Todos los registros están activos', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.meta.filters.estado).to.eql('Activo');",
+                  "  body.data.forEach(function (item) {",
+                  "    pm.expect(item.estado).to.eql('Activo');",
+                  "  });",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices?estado=Activo&per_page=100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ],
+              "query": [
+                {
+                  "key": "estado",
+                  "value": "Activo"
+                },
+                {
+                  "key": "per_page",
+                  "value": "100"
+                }
+              ]
+            },
+            "description": "Filtra por estado. Sirve como verificación del filtro usado por la app móvil."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices/1 · Detalle",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Devuelve el registro solicitado', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.id).to.eql(1);",
+                  "  pm.expect(body.data.documento).to.be.a('string');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "1"
+              ]
+            },
+            "description": "Consulta un aprendiz por su identificador primario."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices/999999 · No existe (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404 Not Found', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('El error es JSON consistente', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.message).to.be.a('string').and.to.include('no encontrado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "999999"
+              ]
+            },
+            "description": "Valida el código 404 y el formato de error uniforme."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "02 · Seguridad y validación de escritura",
+      "item": [
+        {
+          "name": "POST sin X-API-Key · 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401 Unauthorized', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test('Indica que falta la llave', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.message.toLowerCase()).to.include('api');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"7600000001\",\n  \"nombre\": \"Sin llave\",\n  \"correo\": \"sin.llave@correo.com\",\n  \"programa\": \"ADSO\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "La escritura exige la cabecera X-API-Key."
+          },
+          "response": []
+        },
+        {
+          "name": "POST con X-API-Key inválida · 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401 Unauthorized', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});",
+                  "",
+                  "pm.test('No expone datos internos', function () {",
+                  "  pm.expect(pm.response.text()).to.not.include('password');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json",
+                "description": "Tipo de contenido obligatorio."
+              },
+              {
+                "key": "X-API-Key",
+                "value": "llave-equivocada"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"7600000002\",\n  \"nombre\": \"Llave incorrecta\",\n  \"correo\": \"llave.incorrecta@correo.com\",\n  \"programa\": \"ADSO\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "Una llave incorrecta no debe permitir escritura."
+          },
+          "response": []
+        },
+        {
+          "name": "POST con JSON inválido · 400",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 400 Bad Request', function () {",
+                  "  pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test('Informa JSON inválido', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\"documento\": "
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "El cuerpo malformado debe responder 400 y JSON de error."
+          },
+          "response": []
+        },
+        {
+          "name": "POST con datos inválidos · 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422 Unprocessable Entity', function () {",
+                  "  pm.response.to.have.status(422);",
+                  "});",
+                  "",
+                  "pm.test('Devuelve errores por campo', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(body.errors).to.include.keys('documento', 'correo', 'estado');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"123\",\n  \"nombre\": \"\",\n  \"correo\": \"correo-sin-arroba\",\n  \"programa\": \"\",\n  \"estado\": \"Pendiente\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "Las validaciones del servidor devuelven 422 con detalle por campo."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/aprendices/999999 · 404",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404 Not Found', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"7600000003\",\n  \"nombre\": \"Inexistente\",\n  \"correo\": \"inexistente@correo.com\",\n  \"programa\": \"ADSO\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/999999",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "999999"
+              ]
+            },
+            "description": "Actualizar un recurso inexistente responde 404."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE sin X-API-Key · 401",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 401 Unauthorized', function () {",
+                  "  pm.response.to.have.status(401);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/1",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "1"
+              ]
+            },
+            "description": "Borrar sin llave debe ser rechazado antes de tocar la base de datos."
+          },
+          "response": []
+        },
+        {
+          "name": "Método no permitido · 405",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 405 Method Not Allowed', function () {",
+                  "  pm.response.to.have.status(405);",
+                  "});",
+                  "",
+                  "pm.test('Incluye la cabecera Allow', function () {",
+                  "  pm.expect(pm.response.headers.get('Allow')).to.include('GET');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "Un método no soportado sobre la colección debe responder 405 con Allow."
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "03 · Ciclo CRUD completo",
+      "item": [
+        {
+          "name": "POST /api/aprendices · Crear (201)",
+          "event": [
+            {
+              "listen": "prerequest",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const suffix = String(Math.floor(Math.random() * 100000000)).padStart(8, '0');",
+                  "pm.collectionVariables.set('docPrueba', '77' + suffix);",
+                  "pm.collectionVariables.set('correoPrueba', 'postman.' + Date.now() + '@correo.com');"
+                ]
+              }
+            },
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 201 Created', function () {",
+                  "  pm.response.to.have.status(201);",
+                  "});",
+                  "",
+                  "pm.test('Guarda el ID para las siguientes peticiones', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.id).to.be.a('number');",
+                  "  pm.collectionVariables.set('aprendizId', body.data.id);",
+                  "});",
+                  "",
+                  "pm.test('Incluye cabecera Location', function () {",
+                  "  pm.expect(pm.response.headers.get('Location')).to.include('/api/aprendices/');",
+                  "});",
+                  "",
+                  "pm.test('Persiste los datos enviados', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.data.documento).to.eql(pm.collectionVariables.get('docPrueba'));",
+                  "  pm.expect(body.data.estado).to.eql('Activo');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"{{docPrueba}}\",\n  \"nombre\": \"Aprendiz Postman\",\n  \"correo\": \"{{correoPrueba}}\",\n  \"programa\": \"Análisis y Desarrollo de Software\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "Crea un aprendiz con documento aleatorio para poder repetir la colección sin conflictos."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices/{{aprendizId}} · Verificar creación",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('El registro creado existe en MySQL', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(String(body.data.id)).to.eql(String(pm.collectionVariables.get('aprendizId')));",
+                  "  pm.expect(body.data.nombre).to.eql('Aprendiz Postman');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/{{aprendizId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "{{aprendizId}}"
+              ]
+            },
+            "description": "Comprueba que el recurso recién creado se consulta igual por la API."
+          },
+          "response": []
+        },
+        {
+          "name": "POST duplicado · 422",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 422 Unprocessable Entity', function () {",
+                  "  pm.response.to.have.status(422);",
+                  "});",
+                  "",
+                  "pm.test('Reporta el documento duplicado', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(false);",
+                  "  pm.expect(JSON.stringify(body)).to.include('documento');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"{{docPrueba}}\",\n  \"nombre\": \"Documento duplicado\",\n  \"correo\": \"duplicado.postman@correo.com\",\n  \"programa\": \"ADSO\",\n  \"estado\": \"Activo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices"
+              ]
+            },
+            "description": "La base de datos tiene índice único sobre documento; la API lo traduce a 422."
+          },
+          "response": []
+        },
+        {
+          "name": "PUT /api/aprendices/{{aprendizId}} · Actualizar (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Devuelve los datos actualizados', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(body.data.nombre).to.eql('Aprendiz Postman Actualizado');",
+                  "  pm.expect(body.data.estado).to.eql('Inactivo');",
+                  "  pm.expect(body.data.programa).to.eql('Programación de Software');",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"documento\": \"{{docPrueba}}\",\n  \"nombre\": \"Aprendiz Postman Actualizado\",\n  \"correo\": \"postman.actualizado@correo.com\",\n  \"programa\": \"Programación de Software\",\n  \"estado\": \"Inactivo\"\n}"
+            },
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/{{aprendizId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "{{aprendizId}}"
+              ]
+            },
+            "description": "Actualización completa con PUT real (no simulado por POST)."
+          },
+          "response": []
+        },
+        {
+          "name": "DELETE /api/aprendices/{{aprendizId}} · Eliminar (200)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200 OK', function () {",
+                  "  pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test('Confirma la eliminación', function () {",
+                  "  const body = pm.response.json();",
+                  "  pm.expect(body.success).to.eql(true);",
+                  "  pm.expect(String(body.data.id)).to.eql(String(pm.collectionVariables.get('aprendizId')));",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "X-API-Key",
+                "value": "{{apiKey}}"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/{{aprendizId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "{{aprendizId}}"
+              ]
+            },
+            "description": "Elimina el registro temporal creado por la colección."
+          },
+          "response": []
+        },
+        {
+          "name": "GET /api/aprendices/{{aprendizId}} · Ya eliminado (404)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 404 Not Found', function () {",
+                  "  pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test('El recurso ya no existe', function () {",
+                  "  pm.expect(pm.response.json().success).to.eql(false);",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/api/aprendices/{{aprendizId}}",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "api",
+                "aprendices",
+                "{{aprendizId}}"
+              ]
+            },
+            "description": "Verifica que el DELETE fue efectivo y que no queda basura en la base de datos."
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
